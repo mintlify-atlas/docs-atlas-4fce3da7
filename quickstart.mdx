@@ -1,47 +1,95 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Airgead in Under Two Minutes"
+sidebarTitle: "Quickstart"
+description: "Run the Airgead compound interest calculator locally in two steps — clone the repo and start a local web server. No package installation or build command needed."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Airgead is a zero-dependency static site built with plain HTML, CSS, and JavaScript ES modules. There are no packages to install, no environment variables to configure, and no build command to run. The only requirement for local use is a local web server, because browsers block ES module imports when a page is loaded over a `file://` URL due to CORS restrictions. Any static file server — including Python's built-in server or the VS Code Live Server extension — satisfies this requirement.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Run from the live demo
 
-## Prerequisites
+The fastest way to try Airgead is directly from GitHub Pages. No setup is required.
 
-Before you begin, you must have:
+```
+https://apursley2012.github.io/airgead-investment-calculator/
+```
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+Open that URL in any current version of Chrome, Edge, Firefox, or Safari and the full application is ready to use immediately.
 
-## Get started
+## Run locally
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Clone the repository">
+    Clone the project from GitHub and move into the project directory.
 
     ```bash
-    npm install your-package
+    git clone https://github.com/apursley2012/airgead-investment-calculator.git && cd airgead-investment-calculator
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Start a local server">
+    Launch a static file server from the project root. Choose whichever option matches your environment.
 
-    ```bash
-    your-cli init
-    ```
+    <CodeGroup>
+      ```bash Python
+      python -m http.server 8000
+      ```
+
+      ```text VS Code Live Server
+      1. Open the project folder in VS Code.
+      2. Open index.html in the editor.
+      3. Click "Go Live" in the status bar, or right-click
+         index.html and select "Open with Live Server".
+      ```
+    </CodeGroup>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Open the app">
+    Open your browser and navigate to:
 
-    ```bash
-    your-cli start
     ```
+    http://localhost:8000/
+    ```
+
+    The Airgead home page will load. If you used VS Code Live Server, the browser tab opens automatically.
   </Step>
 </Steps>
 
 <Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+No `npm install`, no build step, no environment variables. The entire application runs from static files — HTML, CSS, and JavaScript modules served by any local HTTP server.
 </Tip>
+
+## Run your first calculation
+
+<Steps>
+  <Step title="Open the Calculator page">
+    Click **Calculator** in the top navigation bar, or select **Try the Calculator →** on the home page. This opens `pages/calculator.html`.
+  </Step>
+  <Step title="Enter your inputs">
+    Fill in the four fields:
+
+    - **Starting balance** — the amount you are beginning with
+    - **Monthly deposit** — the amount you will add each month
+    - **Annual interest rate** — the estimated yearly rate as a percentage
+    - **Years** — the investment period, up to 80 years
+
+    Negative values are clamped to zero automatically. The years field rounds to the nearest whole number.
+  </Step>
+  <Step title="Observe the live balance update">
+    As you change any input, the projected balances update immediately — no submit button required. You can see the estimated final balance with monthly deposits and the estimated final balance without deposits side by side.
+  </Step>
+  <Step title="Open the full results">
+    Click **View Details** to move to the Results page with the complete breakdown for your current inputs.
+  </Step>
+</Steps>
+
+## What you'll see
+
+The Results page presents the full projection for the inputs you entered on the Calculator page. The page displays:
+
+- **Final balance with deposits** — the projected ending value when the monthly deposit is included every month
+- **Total principal** — the sum of the starting balance plus all monthly deposits made over the investment period
+- **Interest earned** — the difference between the final balance with deposits and the total principal contributed
+- **Final balance without deposits** — the projected ending value if only the starting balance compounds with no additional contributions
+- **Growth chart** — a custom Canvas chart showing principal and interest segments across every year of the projection
+- **Year-by-year table** — a detailed row for each year from year 0 through the final year, showing both balances, total deposits, and interest earned
+
+From the Results page you can also **Save Plan** to store the calculation in the current browser, or **Export CSV** to download the year-by-year table as a spreadsheet file.

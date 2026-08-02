@@ -1,0 +1,117 @@
+---
+title: "Download and Install Airgead for Local Development"
+sidebarTitle: "Installation"
+description: "Download or clone the Airgead repository and run it with any local web server. Covers download options, directory structure, and local server setup."
+---
+
+Airgead has no npm dependencies, no build pipeline, and no configuration files to edit before running. The repository contains everything the application needs: HTML pages, a single CSS file, JavaScript ES modules, image assets, and the original C++ source. Any static file server can host the project, and the entire setup from download to first page load takes under two minutes.
+
+## Download options
+
+<Tabs>
+  <Tab title="Git Clone">
+    Clone the repository from GitHub and move into the project directory.
+
+    ```bash
+    git clone https://github.com/apursley2012/airgead-investment-calculator.git
+    cd airgead-investment-calculator
+    ```
+  </Tab>
+  <Tab title="Download ZIP">
+    1. Open the repository at `https://github.com/apursley2012/airgead-investment-calculator`.
+    2. Click the **Code** button near the top right of the page.
+    3. Select **Download ZIP**.
+    4. Extract the downloaded archive to a location of your choice.
+    5. Open a terminal and navigate into the extracted folder.
+  </Tab>
+</Tabs>
+
+## Project structure
+
+The repository is a flat collection of static files organized into a small set of folders. There are no generated directories, lock files, or compiled artifacts.
+
+```text
+airgead-investment-calculator/
+├── index.html
+├── README.md
+├── assets/
+│   ├── logo/
+│   │   ├── airgead-mark.png
+│   │   └── airgead-mark-light.png
+│   └── screenshots/
+├── css/
+│   └── styles.css
+├── js/
+│   ├── components/
+│   │   └── shell.js
+│   ├── lib/
+│   │   ├── calculator.js
+│   │   └── charts.js
+│   └── pages/
+│       ├── calculator.js
+│       ├── compare.js
+│       ├── home.js
+│       ├── login.js
+│       ├── noop.js
+│       ├── results.js
+│       └── saved-plans.js
+├── pages/
+│   ├── calculator.html  ... (all page HTML files)
+└── source/
+    ├── airgeadBankingApp.cpp
+    ├── investment.cpp
+    └── investment.h
+```
+
+Key directories at a glance:
+
+| Path | Contents |
+|---|---|
+| `js/components/shell.js` | Shared header, navigation, footer, and toast notification inserted into every page |
+| `js/lib/calculator.js` | Compound interest calculation, currency formatting, localStorage helpers, and CSV export |
+| `js/lib/charts.js` | Canvas API chart drawing for the Results and Compare pages |
+| `js/pages/` | Per-page controller scripts that wire inputs to the shared libraries |
+| `pages/` | Individual HTML files for every application page |
+| `css/styles.css` | All layout, visual design, responsive behavior, and CSS custom properties |
+| `source/` | Original C++ console application preserved for technical reference |
+
+## Start a local server
+
+Because Airgead uses JavaScript ES modules, the project must be served over HTTP rather than opened as a local `file://` URL. Choose whichever option suits your environment.
+
+<CodeGroup>
+  ```bash Python 3
+  python -m http.server 8000
+  ```
+
+  ```bash Python 2
+  python -SimpleHTTPServer 8000
+  ```
+
+  ```text VS Code Live Server
+  1. Open the project folder in VS Code.
+  2. Open index.html in the editor.
+  3. Click "Go Live" in the VS Code status bar,
+     or right-click index.html and select
+     "Open with Live Server".
+  The browser tab opens automatically on save.
+  ```
+</CodeGroup>
+
+## Why a server is required
+
+<Warning>
+Do not open `index.html` by double-clicking it or by using **File → Open** in your browser. ES modules loaded via `file://` URLs are blocked by browsers due to CORS restrictions, and the application's JavaScript will fail to load. You must serve the project through a local HTTP server, as shown in the options above.
+</Warning>
+
+## Verify it works
+
+Once your server is running, confirm the application is working correctly:
+
+1. Open `http://localhost:8000/` in your browser (or the port your server reports).
+2. Confirm the Airgead home page loads with the logo, headline, and navigation bar visible.
+3. Click **Calculator** in the navigation to open `pages/calculator.html`.
+4. Enter any values into the four input fields.
+5. Confirm the projected balance display updates immediately as you type — no page reload required.
+
+If the balance display does not update, open the browser's developer console to check for module loading errors, and confirm you are accessing the site over `http://` rather than `file://`.

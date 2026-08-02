@@ -1,0 +1,84 @@
+---
+title: "Original Airgead C++ Console Application"
+sidebarTitle: "C++ Overview"
+description: "The source/ folder contains the original Airgead C++ console application. Compile with g++ and run interactively to see the same compound interest reports in a terminal."
+---
+
+The `source/` folder preserves the original Airgead Banking console application written in C++. This is the program that the web version was designed to replicate. The console app accepts the same four inputs and prints two formatted reports — one without monthly deposits and one with.
+
+## Source Files
+
+| File | Purpose |
+|---|---|
+| `airgeadBankingApp.cpp` | Entry point: collects the four inputs and calls the Investment display methods |
+| `investment.h` | Declares the `Investment` class, `YearlyInvestmentResult` struct, and public interface |
+| `investment.cpp` | Implements calculation logic and formatted console report output |
+
+## Compile and Run
+
+<Steps>
+  <Step title="Navigate to the source directory">
+    ```bash
+    cd source
+    ```
+  </Step>
+  <Step title="Compile with g++">
+    ```bash
+    g++ airgeadBankingApp.cpp investment.cpp -o airgead
+    ```
+  </Step>
+  <Step title="Run on macOS/Linux">
+    ```bash
+    ./airgead
+    ```
+  </Step>
+  <Step title="Run on Windows PowerShell">
+    ```bash
+    .\airgead.exe
+    ```
+  </Step>
+</Steps>
+
+## Sample Session
+
+The following shows what the console application looks like when run with example inputs:
+
+```text
+**************************************
+********* Airgead Banking ************
+**************************************
+Initial Investment Amount: $5000
+Monthly Deposit: $250
+Annual Interest (%): 5
+Number of years: 5
+
+Balance and Interest Without Additional Monthly Deposits
+==================================================================
+Year     Year End Balance       Year End Earned Interest
+------------------------------------------------------------------
+1        $5,255.81                              $255.81
+2        $5,524.71                              $268.89
+...
+
+Balance and Interest With Additional Monthly Deposits
+==================================================================
+Year     Year End Balance       Year End Earned Interest
+------------------------------------------------------------------
+1        $8,374.33                              $374.33
+...
+```
+
+## Input Validation
+
+The main loop uses two helper functions to ensure that all user-provided values are valid before constructing the `Investment` object:
+
+- **`readNonNegativeDouble()`** — used for the starting balance, monthly deposit, and annual interest rate. Repeats the prompt if the input fails to parse or is negative.
+- **`readPositiveInteger()`** — used for the number of years. The entered value must be a whole number greater than 0; any other input causes the prompt to repeat.
+
+Both helpers call `cin.clear()` and `cin.ignore()` to flush the input stream before retrying, preventing an infinite loop on bad input.
+
+## Relationship to the Web Version
+
+<Note>
+  The C++ source uses the same monthly compounding formula as the JavaScript version. The key difference is that the C++ `calculateWithMonthlyDeposit()` adds the deposit _before_ applying interest each month, while the JavaScript version applies interest first then adds the deposit. The final balance figures differ slightly as a result. Both models demonstrate the educational concept of compound growth.
+</Note>

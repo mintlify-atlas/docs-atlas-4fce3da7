@@ -1,0 +1,107 @@
+{
+  "projectType": "saas",
+  "projectName": "Airgead Investment Calculator",
+  "projectDescription": "A responsive, client-side compound interest calculator that compares investment growth with and without monthly deposits, featuring year-by-year projections, scenario comparison, saved plans, and CSV export — all running as a static web application.",
+  "theme": "almond",
+  "primaryColor": "#0f5132",
+  "lightColor": "#dfeee5",
+  "darkColor": "#082d1d",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Using the Calculator",
+            "pages": [
+              "using/calculator",
+              "using/results",
+              "using/compare",
+              "using/saved-plans"
+            ]
+          },
+          {
+            "group": "How It Works",
+            "pages": [
+              "concepts/calculation-model",
+              "concepts/data-storage",
+              "concepts/architecture"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customization",
+              "guides/deployment",
+              "guides/browser-compatibility"
+            ]
+          },
+          {
+            "group": "Educational Articles",
+            "pages": [
+              "articles/monthly-deposits",
+              "articles/budget-before-investing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "JavaScript API",
+            "pages": [
+              "reference/calculator-lib",
+              "reference/charts-lib",
+              "reference/shell-component"
+            ]
+          },
+          {
+            "group": "C++ Source",
+            "pages": [
+              "reference/cpp-overview",
+              "reference/cpp-investment-class"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Monthly compounding model comparing growth with and without deposits",
+    "Live balance animation as inputs change",
+    "Side-by-side scenario comparison with interactive canvas charts",
+    "Year-by-year data table and growth chart on the Results page",
+    "Browser-based saved plans using localStorage",
+    "Client-side CSV export of full projection data",
+    "Fully static — no build step, server, or backend required",
+    "Responsive design supporting mobile, tablet, and desktop viewports",
+    "Mock sign-in demonstration for portfolio context",
+    "Original C++ console application preserved alongside web version"
+  ],
+  "publicApiSurface": [
+    "calculateCompoundInterest(inputs) → YearRow[]",
+    "money(value) → string",
+    "saveCurrentCalculation(inputs, results)",
+    "getCurrentCalculation() → {inputs, results, updatedAt} | null",
+    "getSavedPlans() → Plan[]",
+    "setSavedPlans(plans)",
+    "downloadCsv(filename, rows)",
+    "drawGrowthChart(canvas, rows)",
+    "drawComparisonChart(canvas, data)",
+    "renderShell()",
+    "toast(message)",
+    "Investment::calculateWithoutMonthlyDeposit() → vector<YearlyInvestmentResult>",
+    "Investment::calculateWithMonthlyDeposit() → vector<YearlyInvestmentResult>",
+    "Investment::displayWithoutMonthlyDeposit()",
+    "Investment::displayWithMonthlyDeposit()"
+  ]
+}
