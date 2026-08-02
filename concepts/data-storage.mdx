@@ -1,7 +1,7 @@
 ---
-title: "How Airgead Stores Data in the Browser"
+title: "How Airgead Stores Calculation Data in the Browser"
 sidebarTitle: "Data Storage"
-description: "Airgead uses the browser Web Storage API (localStorage) to persist the current calculation and saved plans. No data is sent to a server or synchronized between devices."
+description: "Airgead persists calculations and saved plans in localStorage. No data leaves the browser, syncs between devices, or survives a site-data clear."
 ---
 
 Airgead stores all application state in the current browser's `localStorage`. There is no backend, database, or network request involved in reading or writing data — everything lives on the user's own machine, scoped to the domain the site is served from. Closing and reopening the browser, or refreshing the page, leaves data intact. However, data is not shared across browsers, devices, or private-browsing sessions.
@@ -13,7 +13,7 @@ The application uses three keys, each owned by a distinct part of the codebase:
 | Key | Purpose | Written by | Read by |
 |---|---|---|---|
 | `airgead_current_calc` | Most recent calculation inputs, yearly results, and an ISO timestamp | Calculator page (on "View Details" submit) | Results page on load |
-| `airgead_saved_plans` | JSON array of all saved plan objects | Results page (Save Plan button) and Saved Plans page (delete action) | Saved Plans page on load |
+| `airgead_saved_plans` | JSON array of all saved plan objects | Results page (Save Plan button) | Saved Plans page on load |
 | `airgead_user` | Email entered in the mock sign-in demo | Login page | Not used for real auth |
 
 ## The `airgead_current_calc` Structure

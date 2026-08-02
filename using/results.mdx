@@ -1,7 +1,7 @@
 ---
-title: "Read and Export Your Investment Growth Results"
+title: "Read and Export Your Airgead Investment Growth Results"
 sidebarTitle: "Results"
-description: "The Results page shows final balances, total principal, earned interest, a growth chart, and a year-by-year table. Save the plan or export it as a CSV file."
+description: "The Results page shows final balances, total principal, interest earned, a growth chart, and a year-by-year table. Save the plan or export it as CSV."
 ---
 
 The Results page loads the most recent calculation from `localStorage` (stored under the key `airgead_current_calc`) and presents it as a detailed breakdown of your projected investment growth. If no calculation is found in storage — for example, if you navigate here directly without first running a calculation — the page immediately redirects back to `calculator.html` so you can enter your inputs.
@@ -31,7 +31,7 @@ Below the summary card, a canvas chart rendered by `drawGrowthChart()` from `js/
 Additional chart details:
 
 - **Y-axis** uses abbreviated currency labels — values in the thousands are shown as `$Xk`, values in the millions as `$Xm`.
-- **X-axis** labels years at regular intervals using the format `Y0`, `Y5`, `Y10`, and so on, ending with the final year.
+- **X-axis** labels years at evenly spaced intervals using the format `Y0`, `Y10`, `Y20`, and so on, ending with the final year. The number of labels shown adapts to the available viewport width.
 - The chart **redraws automatically on window resize** to stay sharp and correctly proportioned at any viewport width.
 
 ## Year-by-Year Table
@@ -91,4 +91,4 @@ The export uses a `Blob` with MIME type `text/csv;charset=utf-8;`, creates an ob
 
 ## Navigation
 
-A **← Back to Calculator** button in the top toolbar returns you to `calculator.html`. Your inputs will still be present in the form because the Calculator page re-reads the `airgead_current_calc` key on load.
+A **← Back to Calculator** button in the top toolbar returns you to `calculator.html`. The Calculator page will reload with its default input values.

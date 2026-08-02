@@ -1,7 +1,7 @@
 ---
-title: "Airgead Project Architecture and Module Structure"
+title: "Airgead Application Architecture and Module Structure"
 sidebarTitle: "Architecture"
-description: "Airgead is organized into shared shell components, a calculation library, a chart library, and per-page controller scripts — all plain JavaScript ES modules."
+description: "Airgead is organised into a shell component, a calculation library, a chart library, and per-page controller scripts — all plain JavaScript ES modules."
 ---
 
 Airgead uses a deliberately simple architecture — no framework, no bundler, and no npm dependencies. Every interactive behaviour is written in plain JavaScript organised into ES modules that are loaded natively by the browser via `<script type="module">` tags. This keeps the project transparent, easy to read, and straightforward to extend without a build pipeline standing in the way.
@@ -42,9 +42,8 @@ Each script in `js/pages/` corresponds to one HTML page and owns a narrow slice 
 | `calculator.js` | `calculator.html` | Reads form inputs on every `input` event, calls `calculateCompoundInterest()`, animates the live balance display, updates quick-stat tiles, and calls `saveCurrentCalculation()` + redirects to `results.html` on form submit |
 | `results.js` | `results.html` | Calls `getCurrentCalculation()` on load, populates the summary stats and year-by-year table, draws the growth chart via `drawGrowthChart()`, handles the Save Plan button (`getSavedPlans` / `setSavedPlans`), and triggers CSV export via `downloadCsv()` |
 | `compare.js` | `compare.html` | Reads both scenario forms on every `input` event, calls `calculateCompoundInterest()` for each, updates the final-balance tiles, and redraws the comparison chart via `drawComparisonChart()` |
-| `saved-plans.js` | `saved-plans.html` | Calls `getSavedPlans()` on load, renders plan cards into the DOM, handles "View Details" by calling `saveCurrentCalculation()` and navigating to `results.html`, and handles delete actions via `setSavedPlans()` |
 | `login.js` | `login.html` | Handles the mock sign-in form submission and stores the entered email under the `airgead_user` localStorage key for demonstration purposes |
-| `noop.js` | Static pages | Imported by pages that only need the shell rendered and have no additional interactive behaviour (`home.js` re-exports it) |
+| `noop.js` | Static pages | Imported by `home.js` for pages that only need the shell rendered and have no additional interactive behaviour of their own |
 
 ## Shell Injection
 

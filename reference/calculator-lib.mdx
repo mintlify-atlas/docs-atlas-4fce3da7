@@ -1,7 +1,7 @@
 ---
 title: "calculator.js — Calculation, Storage, and Export Functions"
 sidebarTitle: "calculator.js"
-description: "Complete reference for js/lib/calculator.js: calculateCompoundInterest, money, saveCurrentCalculation, getCurrentCalculation, getSavedPlans, setSavedPlans, and downloadCsv."
+description: "Complete API reference for js/lib/calculator.js: compound interest projection, currency formatting, localStorage plan storage, and CSV export utilities."
 ---
 
 `js/lib/calculator.js` is the core shared library. It exports the compound interest calculation function, a currency formatter, localStorage helpers for the current calculation and saved plans, and the CSV download utility. Every page that needs calculation or storage imports from this module.
@@ -103,7 +103,7 @@ Formats a numeric value as a US dollar string with locale-separated thousands. U
   The amount to format. Coerced to a number via `Number(value)`. Non-numeric values (including `null` and `undefined`) default to `0`.
 </ParamField>
 
-**Returns:** `string` — the value rounded to the nearest integer and formatted as `'$' + Math.round(value).toLocaleString()`.
+**Returns:** `string` — the value rounded to the nearest integer and formatted as `'$' + Math.round(Number(value)||0).toLocaleString()`.
 
 ```js
 import { money } from '../lib/calculator.js';

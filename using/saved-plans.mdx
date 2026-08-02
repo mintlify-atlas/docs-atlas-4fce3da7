@@ -1,5 +1,5 @@
 ---
-title: "Save, Revisit, and Delete Your Investment Plans"
+title: "View and Manage Your Saved Airgead Investment Plans"
 sidebarTitle: "Saved Plans"
 description: "The Saved Plans page lists every calculation saved from the Results page. Reopen a plan to view its full details, or delete it when it's no longer needed."
 ---
@@ -45,7 +45,7 @@ Clicking **View Details** on a plan card restores the full projection so you can
 
 <Steps>
   <Step title="Click View Details">
-    The click handler reads the saved plan's `data` object from the `airgead_saved_plans` array.
+    The page reads the selected plan's `data` object from the `airgead_saved_plans` array in `localStorage`.
   </Step>
   <Step title="Data written to localStorage">
     The plan's `data` object is written to `airgead_current_calc` in `localStorage`, overwriting any previous calculation.
@@ -59,8 +59,8 @@ Clicking **View Details** on a plan card restores the full projection so you can
 
 The red **Delete** button in the top-right corner of each plan card removes only that plan.
 
-- The plan's entry is spliced from the `airgead_saved_plans` array in `localStorage`.
-- The plan grid re-renders immediately, reflecting the removal without a page reload.
+- The plan's entry is removed from the `airgead_saved_plans` array in `localStorage` and the updated array is saved back.
+- The plan grid updates to reflect the removal.
 - Deleting one plan has no effect on any other saved plans.
 
 ## Empty State
